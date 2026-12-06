@@ -124,15 +124,19 @@ const thumbFadeBg  = c.bg
 
 const pageStyle = { '--card-accent': c.accent, '--card-dim': c.dim, '--card-bd': c.bd }
 
-const repoPath = project.githubUrl
-  ? project.githubUrl.match(/github\.com\/(.+?)(?:\.git)?\/?$/)?.[1] ?? null
-  : null
+// https://github.com/owner/repo/tree/main/<フォルダ> の形(daily-builds のサブフォルダ)にも対応
+const treeMatch = project.githubUrl?.match(/github\.com\/([^/]+\/[^/]+)\/tree\/([^/]+)\/(.+?)\/?$/)
+const repoPath = treeMatch
+  ? `${treeMatch[1]}/readme/${treeMatch[3]}?ref=${treeMatch[2]}`
+  : project.githubUrl
+    ? project.githubUrl.match(/github\.com\/(.+?)(?:\.git)?\/?$/)?.[1] ?? null
+    : null
 
 const { data: readmeHtml } = await useAsyncData(`readme-${project.slug}`, async () => {
   if (!repoPath) return null
   try {
     const res = await $fetch<{ content: string; download_url: string; html_url: string }>(
-      `https://api.github.com/repos/${repoPath}/readme`,
+      treeMatch ? `https://api.github.com/repos/${repoPath}` : `https://api.github.com/repos/${repoPath}/readme`,
       { headers: { Accept: 'application/vnd.github+json' } }
     )
     const base64 = res.content.replace(/\n/g, '')

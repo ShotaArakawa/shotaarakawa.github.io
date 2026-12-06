@@ -58,6 +58,12 @@ pnpm run dev
 
 ## デプロイ
 
+`main` に push すると GitHub Actions(`.github/workflows/deploy.yml`)が自動でビルドして `gh-pages` ブランチに公開します。
+毎朝 6:13(日本時間)にも実行され、そのとき [daily-builds](https://github.com/ShotaArakawa/daily-builds) で公開されたもの(Web の公開URL、公開済みの VST リリース)を `data/projects.json` に自動で追加します(`scripts/sync-deployed.mjs`)。
+既にあるプロジェクトは空欄の URL だけを埋め、タイトルや説明文は上書きしません。
+
+手動でデプロイする場合:
+
 ```bash
 pnpm run deploy
 ```

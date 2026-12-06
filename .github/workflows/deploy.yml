@@ -1,0 +1,47 @@
+# ポートフォリオを GitHub Pages(gh-pages ブランチ)に自動デプロイする。
+# 毎朝、daily-builds で公開されたものを data/projects.json に自動追加してから公開する。
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "13 21 * * *"   # 毎日 6:13 JST(daily-builds の再デプロイ 5:43 の後)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: daily-builds の公開済みプロジェクトを一覧に追加
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/sync-deployed.mjs
+          if ! git diff --quiet data/projects.json; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -am "daily-builds の公開済みプロジェクトを一覧に追加"
+            git push origin HEAD:main
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: ./.output/public
+          publish_branch: gh-pages
