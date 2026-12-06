@@ -9,7 +9,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: projectsData.map(p => `/projects/${p.slug}`),
+      routes: ['/sitemap.xml', ...projectsData.map(p => `/projects/${p.slug}`)],
     },
   },
 
@@ -24,6 +24,8 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'フルスタックエンジニア 荒川奨太のポートフォリオ' },
+        // Google Search Console 所有権確認
+        { name: 'google-site-verification', content: '-lHcUMWGAdwAL045_fJX9FEM2SLfyYRQtVfioaiGpP0' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
