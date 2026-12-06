@@ -28,7 +28,7 @@ async function collect() {
   const deployed = (await getJson(`${RAW}/deployed.json`)) ?? {}
   for (const [folder, d] of Object.entries(deployed)) {
     if (!d.url) continue
-    items.push({ folder, siteUrl: d.url, githubUrl: d.githubUrl, meta: d.portfolio ?? {} })
+    items.push({ folder, siteUrl: d.url, githubUrl: d.githubUrl, meta: d.portfolio ?? {}, category: d.type === 'workers' ? 'web' : 'tool' })
   }
 
   // VST: 下書きではない(公開済みの)リリース。タグは <フォルダ名>-v<バージョン>
@@ -45,6 +45,7 @@ async function collect() {
       siteUrl: r.html_url,
       githubUrl: `https://github.com/${OWNER}/${REPO}/tree/main/${folder}`,
       meta: cfg.portfolio ?? { slug: (cfg.target ?? folder).toLowerCase() },
+      category: 'plugin',
     })
   }
   return items
@@ -61,6 +62,7 @@ function newProject(item) {
     thumbLabel: m.thumbLabel ?? slug.toUpperCase().replace(/-/g, ' '),
     description: m.description ?? '',
     tags: m.tags ?? [],
+    category: m.category ?? item.category,
     siteUrl: item.siteUrl,
     githubUrl: item.githubUrl,
     wip: false,
@@ -89,6 +91,7 @@ for (const item of items) {
   if (found) {
     if (!found.siteUrl && item.siteUrl) { found.siteUrl = item.siteUrl; changes.push(`${slug}: siteUrl を追加`) }
     if (!found.githubUrl && item.githubUrl) { found.githubUrl = item.githubUrl; changes.push(`${slug}: githubUrl を追加`) }
+    if (!found.category) { found.category = item.meta.category ?? item.category; changes.push(`${slug}: category を追加`) }
     continue
   }
   const at = projects.findIndex((p) => p.slug === 'portfolio-site')

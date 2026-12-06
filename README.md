@@ -99,6 +99,8 @@ pnpm run deploy
 }
 ```
 
+**`category`(一覧の分野フィルター)の選択肢**:`web`(Webサービス)/ `tool`(ブラウザツール)/ `plugin`(オーディオプラグイン)/ `android`(Androidアプリ)/ `automation`(業務自動化)。省略するとタグから推測します。
+
 **`color` の選択肢**
 
 | 値      | アクセントカラー      |
