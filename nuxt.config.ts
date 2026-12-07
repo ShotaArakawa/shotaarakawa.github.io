@@ -26,6 +26,7 @@ export default defineNuxtConfig({
         { name: 'description', content: 'フルスタックエンジニア 荒川奨太のポートフォリオ' },
         // Google Search Console 所有権確認
         { name: 'google-site-verification', content: '-lHcUMWGAdwAL045_fJX9FEM2SLfyYRQtVfioaiGpP0' },
+        { name: 'google-site-verification', content: 'CfF3wfILEnE9TAnjZaPzvajVtMjRw8VGyD5Jmx_8AYw' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
