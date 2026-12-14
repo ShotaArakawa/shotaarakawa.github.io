@@ -195,6 +195,19 @@
     "wip": false
   },
   {
+    "slug": "keytempo",
+    "title": "KeyTempo BPM・キー判定",
+    "color": "cyan",
+    "icon": "ti ti-wave-sine",
+    "thumbLabel": "KEYTEMPO",
+    "description": "音源ファイルをドロップするだけで曲のBPMとキーを判定するツール。クリック音を重ねて確認、Camelot表記、カラオケのキー変更表、タップテンポつき。解析はすべてブラウザ内。",
+    "tags": ["TypeScript", "Vite", "Web Audio", "DSP"],
+    "category": "tool",
+    "siteUrl": "https://keytempo.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-12-bpm-key-finder",
+    "wip": false
+  },
+  {
     "slug": "portfolio-site",
     "title": "ポートフォリオサイト",
     "color": "amber",
