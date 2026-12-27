@@ -260,6 +260,19 @@
     "wip": false
   },
   {
+    "slug": "normacalc",
+    "title": "ノルマ電卓 NormaCalc",
+    "color": "green",
+    "icon": "ti ti-calculator",
+    "thumbLabel": "NORMACALC",
+    "description": "ライブのチケットノルマ・チャージバック・出演者ドリンク・経費・物販から、バンドメンバー1人あたりの持ち出しと黒字になる集客数を計算するブラウザツール。共有URL・結果画像・公演ごとの年間収支。Pro は記録無制限と CSV 書き出し。",
+    "tags": ["TypeScript", "Vite", "Canvas", "静的サイト"],
+    "category": "web",
+    "siteUrl": "https://normacalc.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2026-12-27-live-norma-calc",
+    "wip": false
+  },
+  {
     "slug": "portfolio-site",
     "title": "ポートフォリオサイト",
     "color": "amber",
