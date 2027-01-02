@@ -286,6 +286,19 @@
     "wip": false
   },
   {
+    "slug": "kokuchi",
+    "title": "告知メーカー Kokuchi",
+    "color": "rose",
+    "icon": "ti ti-speakerphone",
+    "thumbLabel": "KOKUCHI",
+    "description": "日付・会場・出演者を入れるだけで、ライブの告知画像(正方形・縦長・ストーリー・横長)と X・Instagram・LINE 用の告知文をまとめて作るツール。自分の出番を強調、背景写真、4サイズZIP。完全クライアント側。Pro はテンプレ追加・ロゴ・ツアー一括作成。",
+    "tags": ["TypeScript", "Vite", "Canvas", "静的サイト"],
+    "category": "tool",
+    "siteUrl": "https://kokuchi.pages.dev",
+    "githubUrl": "https://github.com/ShotaArakawa/daily-builds/tree/main/2027-01-02-live-flyer-maker",
+    "wip": false
+  },
+  {
     "slug": "portfolio-site",
     "title": "ポートフォリオサイト",
     "color": "amber",
